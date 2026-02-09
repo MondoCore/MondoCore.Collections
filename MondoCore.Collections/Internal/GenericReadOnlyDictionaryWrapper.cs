@@ -1,11 +1,9 @@
-﻿using MondoCore.Collections.Internal;
-using Newtonsoft.Json;
-using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
+using MondoCore.Collections.Internal;
 
 [assembly:InternalsVisibleTo("MondoCore.Collections.UnitTests")]
 
@@ -155,7 +153,7 @@ namespace MondoCore.Collections
                 return str;
 
             if(childrenAsJson)
-                return JsonConvert.SerializeObject(val);
+                return JsonSerializer.Serialize(val);
 
             return val?.ToString();
         }
