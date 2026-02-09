@@ -1,11 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Xml;
-using MondoCore.Collections.Internal;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace MondoCore.Collections
 {
@@ -82,7 +77,7 @@ namespace MondoCore.Collections
                 dict1[prefix] = strVal ?? "";
             else if(childrenAsJson)
             {
-                dict1[prefix] = JsonConvert.SerializeObject(val);
+                dict1[prefix] = JsonSerializer.Serialize(val);
             }
             else
             {

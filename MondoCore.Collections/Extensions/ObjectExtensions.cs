@@ -4,8 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-
-using Newtonsoft.Json;
+using System.Text.Json;
 
 [assembly:InternalsVisibleTo("MondoCore.Collections.UnitTests")]
 
@@ -302,7 +301,7 @@ namespace MondoCore.Collections
 
                 if(childrenAsJson)
                 { 
-                    var json = JsonConvert.SerializeObject(val);
+                    var json = JsonSerializer.Serialize(val);
 
                     dict.Add(prefix + key, json);
 

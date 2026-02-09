@@ -5,8 +5,6 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-using Newtonsoft.Json;
-
 [assembly:InternalsVisibleTo("MondoCore.Collections.UnitTests")]
 
 namespace MondoCore.Collections

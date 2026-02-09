@@ -30,7 +30,7 @@ namespace MondoCore.Collections.UnitTests
             all.Add(new Dictionary<string, string> { { "City", "San Francisco" }, { "State", "California" }});
             all.Add(new Dictionary<string, string> { { "County", "King" }, { "Street", "4th" }});
 
-            Assert.ThrowsException<KeyNotFoundException>( ()=> all["PhoneNumber"]);
+            Assert.Throws<KeyNotFoundException>( ()=> all["PhoneNumber"]);
         }
 
         [TestMethod]
