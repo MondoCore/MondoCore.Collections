@@ -275,7 +275,7 @@ namespace MondoCore.Collections
             if (obj == null)
                 return;
 
-            var objDict = obj.ToDictionary();
+            var objDict = obj.ToReadOnlyDictionary()!;
 
             foreach(var key in objDict.Keys)
             { 

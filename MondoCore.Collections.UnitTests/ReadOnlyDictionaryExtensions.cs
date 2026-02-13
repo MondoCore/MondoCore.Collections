@@ -35,5 +35,46 @@ namespace MondoCore.Collections.UnitTests
             Assert.AreEqual("King",          all["County"]);
             Assert.AreEqual("4th",           all["Street"]);
         }
+
+        [TestMethod]
+        public void ReadOnlyDictionaryExtensions_MergeData2_success()
+        {
+            var obj = new { City = "San Francisco", State = "California" };
+            var ex = new Exception("hello");
+
+            ex.Data.Add("County", "King");
+            ex.Data.Add("Street", "4th");
+
+            var all = obj.ToReadOnlyDictionary()!.MergeData(ex)!;
+
+            Assert.AreEqual("San Francisco", all["City"]);
+            Assert.AreEqual("California",    all["State"]);
+            Assert.AreEqual("King",          all["County"]);
+            Assert.AreEqual("4th",           all["Street"]);
+        }
+
+        [TestMethod]
+        public void ReadOnlyDictionaryExtensions_MergeData3_success()
+        {
+            var obj = new { City = "San Francisco", State = "California" };
+            var ex = new Exception("hello");
+
+            ex.Data.Add("County", "King");
+            ex.Data.Add("Street", "4th");
+
+            var all = obj.ToReadOnlyDictionary()!.MergeData(ex)!;
+
+            Assert.AreEqual("San Francisco", all["City"]);
+            Assert.AreEqual("California",    all["State"]);
+            Assert.AreEqual("King",          all["County"]);
+            Assert.AreEqual("4th",           all["Street"]);
+        
+            var sdict = all.ToStringDictionary();
+
+            Assert.AreEqual("San Francisco", sdict["City"]);
+            Assert.AreEqual("California",    sdict["State"]);
+            Assert.AreEqual("King",          sdict["County"]);
+            Assert.AreEqual("4th",           sdict["Street"]);
+        }
     }
 }
