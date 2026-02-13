@@ -216,6 +216,49 @@ namespace MondoCore.Collections.UnitTests
         }
 
         [TestMethod]
+        public void ObjectExtensions_ToStringDictionary()
+        {
+            var auto = new { Make = "Chevy", Model = "Camaro", Year = "1956", Color = "Blue" };
+            var dict = auto.ToStringDictionary()!;
+
+            Assert.AreEqual(4, dict.Count);
+
+            Assert.AreEqual("Chevy",  dict["Make"]);
+            Assert.AreEqual("Camaro", dict["Model"]);
+            Assert.AreEqual("1956",   dict["Year"]);
+            Assert.AreEqual("Blue",   dict["Color"]);
+        }
+
+        [TestMethod]
+        public void ObjectExtensions_ToStringDictionary_readonlydict()
+        {
+            var auto = new { Make = "Chevy", Model = "Camaro", Year = "1956", Color = "Blue" };
+            var ro   = auto.ToReadOnlyDictionary()!;
+            var dict = ro.ToStringDictionary(false)!;
+
+            Assert.AreEqual(4, dict.Count);
+
+            Assert.AreEqual("Chevy",  dict["Make"]);
+            Assert.AreEqual("Camaro", dict["Model"]);
+            Assert.AreEqual("1956",   dict["Year"]);
+            Assert.AreEqual("Blue",   dict["Color"]);
+        }
+        [TestMethod]
+        public void ObjectExtensions_ToDictionary_readonlydict()
+        {
+            var auto = new { Make = "Chevy", Model = "Camaro", Year = "1956", Color = "Blue" };
+            var ro   = auto.ToReadOnlyDictionary()!;
+            var dict = ro.ToDictionary()!;
+
+            Assert.AreEqual(4, dict.Count);
+
+            Assert.AreEqual("Chevy",  dict["Make"]);
+            Assert.AreEqual("Camaro", dict["Model"]);
+            Assert.AreEqual("1956",   dict["Year"]);
+            Assert.AreEqual("Blue",   dict["Color"]);
+        }
+        
+        [TestMethod]
         public void ObjectExtensions_ToStringDictionary_json()
         {
             var src  = new Dictionary<string, Automobile> { {"Chevy", new Automobile { Model = "Camaro" }  }, { "Pontiac", new Automobile { Model = "Firebird" } } };
